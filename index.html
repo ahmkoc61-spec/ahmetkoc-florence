@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.baslik">Florence Nightingale (1820 – 1910)</title>
+  <meta name="description" data-i18n-content="meta.aciklama" content="Florence Nightingale'i tanıtan tek sayfalık site: hayatı, eserleri ve başarıları, zaman çizelgesi ve kaynakça.">
+  <meta name="theme-color" content="#2F3150">
+  <link rel="icon" type="image/png" href="logo.png">
+  <script>
+    /* Tema sayfa çizilmeden önce uygulanır (açılışta yanıp sönme olmasın).
+       Kayıtlı seçim varsa o, yoksa cihazın tercihi kullanılır. */
+    (function () {
+      var tema = null;
+      try { tema = localStorage.getItem('fn-tema'); } catch (e) {}
+      if (tema !== 'koyu' && tema !== 'acik') {
+        tema = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'koyu' : 'acik';
+      }
+      document.documentElement.setAttribute('data-tema', tema);
+
+      /* Kayıtlı dil (varsayılan Türkçe) */
+      var dil = null;
+      try { dil = localStorage.getItem('fn-dil'); } catch (e) {}
+      document.documentElement.setAttribute('lang', dil === 'en' ? 'en' : 'tr');
+
+      /* Kaydırınca belirme: yalnızca tarayıcı destekliyorsa ve "hareketi azalt" kapalıysa */
+      if ('IntersectionObserver' in window &&
+          !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        document.documentElement.classList.add('animasyon');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== 1. Değişkenler ========== */
+    :root {
+      --lacivert: #2F3150;
+      --sepya: #6E4A2E;
+      --altin: #C9A04E;
+      --krem: #F6EDDA;
+      --parsomen: #EBDDC2;
+      --metin: #2A2622;
+      --soluk: #5C5147;
+      --gul: #9A4A44;
+      --kart: #FBF6EC;            /* kartların açık zemini (kremin açığı) */
+
+      --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+      --ust-h: 72px;              /* üst menü yüksekliği */
+      --genislik: 1200px;
+      --golge: 0 1px 0 rgba(110, 74, 46, .10), 0 18px 36px -24px rgba(47, 49, 80, .55);
+    }
+
+    /* ========== 2. Temel ========== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--krem);
+      color: var(--metin);
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body.menu-acik { overflow: hidden; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--sepya); text-underline-offset: 3px; }
+    h1, h2, h3 { font-family: var(--serif); color: var(--lacivert); line-height: 1.15; margin: 0; }
+    p { margin: 0 0 1.1rem; }
+    section[id], main { scroll-margin-top: var(--ust-h); }
+    main:focus { outline: none; }
+
+    .kap { width: min(100% - 2.5rem, var(--genislik)); margin-inline: auto; }
+    .kap-dar { width: min(100% - 2.5rem, 820px); margin-inline: auto; }
+
+    :focus-visible { outline: 3px solid var(--sepya); outline-offset: 3px; border-radius: 4px; }
+    .koyu :focus-visible { outline-color: var(--altin); }
+
+    .gizli {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .atla {
+      position: absolute; left: 1rem; top: -100px; z-index: 100;
+      background: var(--altin); color: var(--lacivert); font-weight: 700;
+      padding: .6rem 1rem; border-radius: 8px; text-decoration: none;
+    }
+    .atla:focus { top: .75rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    /* ========== 3. Üst menü ========== */
+    .ust {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--lacivert);
+      border-bottom: 1px solid rgba(201, 160, 78, .28);
+    }
+    .ust .kap {
+      height: var(--ust-h);
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .marka {
+      display: flex; align-items: center; gap: .75rem;
+      color: var(--krem); text-decoration: none;
+      font-family: var(--serif); font-weight: 600; font-size: 1.2rem; line-height: 1.1;
+    }
+    .marka img { width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0; object-fit: cover; }
+
+    .menu { display: flex; gap: 1.9rem; list-style: none; margin: 0; padding: 0; }
+    .menu a {
+      position: relative; display: inline-block; padding: .45rem 0;
+      color: var(--krem); text-decoration: none; font-weight: 600; font-size: .95rem;
+      transition: color .2s;
+    }
+    .menu a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+      background: var(--altin); transform: scaleX(0); transform-origin: left; transition: transform .25s;
+    }
+    .menu a:hover, .menu a.aktif { color: var(--altin); }
+    .menu a:hover::after, .menu a.aktif::after { transform: scaleX(1); }
+
+    /* Hamburger düğmesi */
+    .hamburger {
+      display: none;
+      width: 46px; height: 46px; flex-shrink: 0;
+      border: 1px solid rgba(246, 237, 218, .35); border-radius: 10px;
+      background: transparent; color: var(--krem); cursor: pointer;
+      align-items: center; justify-content: center;
+      transition: background .2s, border-color .2s, color .2s;
+    }
+    .hamburger svg { width: 24px; height: 24px; }
+    .hamburger .ikon-kapat { display: none; }
+    .hamburger[aria-expanded="true"] { background: var(--altin); border-color: var(--altin); color: var(--lacivert); }
+    .hamburger[aria-expanded="true"] .ikon-ac { display: none; }
+    .hamburger[aria-expanded="true"] .ikon-kapat { display: block; }
+
+    /* Sağ grup: menü + tema düğmesi + hamburger */
+    .ust-sag { display: flex; align-items: center; gap: .6rem; }
+    .ust-sag nav { margin-right: 1rem; }
+    .tema-dugme {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 42px; height: 42px; flex-shrink: 0;
+      border: 1px solid rgba(246, 237, 218, .35); border-radius: 50%;
+      background: transparent; color: var(--krem); cursor: pointer;
+      transition: background .2s, border-color .2s, color .2s, transform .3s;
+    }
+    @media (hover: hover) {
+      .tema-dugme:hover { border-color: var(--altin); color: var(--altin); transform: rotate(15deg); }
+    }
+    .tema-dugme svg { width: 20px; height: 20px; }
+    .tema-dugme .ikon-gunes { display: none; }
+
+    /* Dil düğmesi: TR | EN (seçili dil altın) */
+    .dil-dugme {
+      display: inline-flex; align-items: center; gap: .35rem;
+      height: 42px; padding: 0 .85rem; flex-shrink: 0;
+      border: 1px solid rgba(246, 237, 218, .35); border-radius: 999px;
+      background: transparent; color: rgba(246, 237, 218, .72); cursor: pointer;
+      font-family: var(--sans); font-size: .82rem; font-weight: 700; letter-spacing: .06em;
+      transition: border-color .2s;
+    }
+    .dil-dugme .dil-ayrac { opacity: .45; font-weight: 400; }
+    html[lang="tr"] .dil-dugme .dil-tr,
+    html[lang="en"] .dil-dugme .dil-en { color: var(--altin); }
+    @media (hover: hover) {
+      .dil-dugme:hover { border-color: var(--altin); color: var(--krem); }
+    }
+    [data-tema="koyu"] .tema-dugme .ikon-ay { display: none; }
+    [data-tema="koyu"] .tema-dugme .ikon-gunes { display: block; }
+
+    /* Telefon menüsü (tam ekran) */
+    .mobil-menu {
+      position: fixed; top: var(--ust-h); left: 0; right: 0; bottom: 0; z-index: 49;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 1.5rem 1.5rem 2rem; overflow-y: auto;
+      background:
+        linear-gradient(rgba(47, 49, 80, .90), rgba(47, 49, 80, .95)),
+        url("hero.png") center top / cover no-repeat,
+        var(--lacivert);
+      animation: menuAc .25s ease-out;
+    }
+    .mobil-menu[hidden] { display: none; }
+    @keyframes menuAc { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+    .mobil-menu ul { list-style: none; margin: 0; padding: 0; }
+    .mobil-menu li { border-bottom: 1px solid rgba(246, 237, 218, .18); }
+    .mobil-menu a {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 0; color: var(--krem); text-decoration: none;
+      font-family: var(--serif); font-size: clamp(1.8rem, 8vw, 2.3rem); line-height: 1.2;
+    }
+    .mobil-menu a.aktif { color: var(--altin); }
+    .mobil-menu a.aktif::after {
+      content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--altin);
+    }
+    .mobil-menu-alt { margin-top: 2.5rem; }
+    .mobil-menu-alt .slogan { margin: 0 0 .4rem; font-size: 1.5rem; }
+    .mobil-menu-alt p:last-child { margin: 0; color: var(--krem); }
+
+    /* ========== 4. Ana sayfa (kapak) ========== */
+    .kapak {
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      /* İki dilin en uzun hâli de sığacak sabit yükseklik: dil değişince kapak boyu ve görselin kırpılması aynı kalır */
+      min-height: 640px;
+      background: var(--lacivert); color: var(--krem);
+    }
+    .kapak-gorsel {
+      position: absolute; top: 0; right: 0;
+      width: 62%; height: 100%;
+      object-fit: cover; object-position: 72% 20%;   /* kırpma sağa yaslı: figür ve lamba hep görünür */
+    }
+    .kapak::before {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(90deg,
+        var(--lacivert) 0%, var(--lacivert) 37%,
+        rgba(47, 49, 80, .78) 50%, rgba(47, 49, 80, .2) 72%, rgba(47, 49, 80, 0) 100%);
+    }
+    .kapak-icerik { position: relative; z-index: 2; padding-block: 4rem; }
+    .kapak-metin { max-width: 35rem; }
+    .donem {
+      margin: 0; color: var(--altin);
+      font-size: .82rem; font-weight: 700; letter-spacing: .22em;
+    }
+    .kapak h1 {
+      color: var(--krem); font-weight: 600;
+      font-size: clamp(2.7rem, 6vw, 4.6rem); line-height: 1.04;
+      margin: .9rem 0 1.4rem;
+    }
+    .kapak h1 span { display: block; }
+    .tanitim { color: rgba(246, 237, 218, .92); font-size: 1.05rem; margin-bottom: 0; }
+    .slogan {
+      font-family: var(--serif); font-style: italic; font-weight: 400;
+      color: var(--altin); font-size: clamp(1.4rem, 2.4vw, 1.75rem); line-height: 1.3;
+      margin: 1.4rem 0 2rem;
+    }
+    .butonlar { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 50px; padding: .75rem 1.7rem; border-radius: 999px;
+      font-weight: 700; font-size: .98rem; text-decoration: none;
+      transition: transform .2s, background .2s, color .2s, box-shadow .2s;
+    }
+    @media (hover: hover) { .btn:hover { transform: translateY(-2px); } }
+    .btn-altin { background: var(--altin); color: var(--lacivert); box-shadow: 0 10px 24px -14px rgba(201, 160, 78, .9); }
+    .btn-altin:hover { background: #D6B066; }
+    .btn-cizgi { border: 1.5px solid var(--krem); color: var(--krem); }
+    .btn-cizgi:hover { background: var(--krem); color: var(--lacivert); }
+
+    /* ========== 5. Ortak bölüm başlıkları ========== */
+    .bolum { padding-block: clamp(4rem, 8vw, 6.5rem); }
+    .etiket {
+      display: inline-flex; align-items: center; gap: .6rem; margin: 0;
+      color: var(--sepya); font-size: .8rem; font-weight: 700; letter-spacing: .22em;
+    }
+    .etiket::before { content: ""; width: 28px; height: 2px; background: var(--altin); }
+    .bolum h2 { font-weight: 600; font-size: clamp(2.1rem, 4vw, 2.9rem); margin: .6rem 0 1.6rem; }
+    .bolum-bas { text-align: center; margin-bottom: 3rem; }
+    .bolum-bas h2 { margin-bottom: 0; }
+
+    /* ========== 6. Hakkında ========== */
+    .hakkinda-grid {
+      display: grid; grid-template-columns: 5fr 7fr;
+      gap: clamp(2.5rem, 6vw, 5rem); align-items: center;
+    }
+    .portre {
+      justify-self: center;
+      width: min(100%, 340px); aspect-ratio: 4 / 5;
+      padding: 9px; border-radius: 50%;
+      border: 2px solid var(--altin);
+      background: var(--krem);
+      box-shadow: 0 0 0 6px var(--krem), 0 0 0 7px rgba(201, 160, 78, .45), 0 26px 50px -26px rgba(47, 49, 80, .6);
+    }
+    .portre img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .hakkinda-metin p { color: var(--metin); }
+
+    .bilgi-kutulari {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem;
+      margin: 2rem 0 0;
+    }
+    .bilgi-kutulari div {
+      background: var(--parsomen); border-radius: 12px; padding: .9rem 1.1rem;
+    }
+    .bilgi-kutulari dt {
+      color: var(--gul); font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .bilgi-kutulari dd { margin: .2rem 0 0; font-weight: 600; }
+
+    /* ========== 7. Eserler ve Başarılar ========== */
+    .eserler { background: var(--parsomen); }
+    .eser-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.5rem;
+      list-style: none; margin: 0; padding: 0;
+    }
+    .eser {
+      grid-column: span 2;
+      display: flex; flex-direction: column;
+      background: var(--kart); border-radius: 16px; overflow: hidden;
+      box-shadow: var(--golge);
+      transition: transform .25s, box-shadow .25s, background-color .3s;
+    }
+    @media (hover: hover) { .eser:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(110, 74, 46, .1), 0 26px 44px -26px rgba(47, 49, 80, .65); } }
+    .eser.one-cikan { grid-column: span 3; }
+    .eser-ust {
+      display: grid; place-items: center;
+      height: 150px; background: var(--lacivert);
+    }
+    .eser.one-cikan .eser-ust { height: auto; aspect-ratio: 16 / 9; }
+    .eser-ust.sepya { background: var(--sepya); }
+    .eser-ust img { width: 100%; height: 100%; object-fit: cover; }
+    .eser-yil {
+      font-family: var(--serif); color: var(--altin); font-weight: 600;
+      font-size: clamp(2.4rem, 4vw, 3.2rem); line-height: 1; text-align: center; padding: 0 1rem;
+    }
+    .eser.one-cikan .eser-yil { font-size: clamp(2.8rem, 5vw, 4.4rem); }
+    .eser-govde { padding: 1.4rem 1.5rem 1.7rem; }
+    .eser-tarih {
+      display: block; color: var(--gul);
+      font-size: .76rem; font-weight: 700; letter-spacing: .14em;
+    }
+    .eser h3 { font-size: 1.3rem; font-weight: 600; margin: .45rem 0 .65rem; }
+    .eser.one-cikan h3 { font-size: 1.6rem; }
+    .eser p { margin: 0; color: var(--soluk); font-size: .98rem; }
+
+    /* ========== 8. Zaman çizelgesi ========== */
+    .cizelge {
+      position: relative; max-width: 980px;
+      list-style: none; margin: 0 auto; padding: 0;
+    }
+    /* Çizgi, her olayın noktasından bir sonrakine uzanan parçalardan oluşur;
+       böylece son noktanın altına taşmaz ve olaylarla birlikte sırayla çizilebilir. */
+    .olay::after {
+      content: ""; position: absolute; z-index: 0;
+      top: calc(.3rem + 13px); bottom: -2.6rem; right: -1px;
+      width: 2px; background: var(--sepya);
+    }
+    .olay:nth-child(even)::after { right: auto; left: -1px; }
+    .olay:nth-last-child(2)::after { bottom: calc(-.3rem - 13px); }
+    .olay:last-child::after { display: none; }
+    .olay {
+      position: relative; width: 50%;
+      padding: 0 3rem 2.4rem 0; text-align: right;
+    }
+    .olay:nth-child(even) { margin-left: 50%; padding: 0 0 2.4rem 3rem; text-align: left; }
+    .olay::before {                       /* çizgi üzerindeki nokta */
+      content: ""; position: absolute; top: .3rem; right: -13px; z-index: 1;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--altin);
+      border: 4px solid var(--krem);
+      box-shadow: 0 0 0 2px var(--lacivert);
+    }
+    .olay:nth-child(even)::before { right: auto; left: -13px; }
+    .olay:last-child { padding-bottom: 0; }
+    .olay:last-child::before { background: var(--lacivert); }
+    .olay-yil {
+      display: block; font-family: var(--serif); font-weight: 600;
+      color: var(--sepya); font-size: 1.5rem; line-height: 1.2; margin-bottom: .3rem;
+    }
+    .olay p { margin: 0; }
+
+    .olay.vurgu .olay-kart {
+      display: inline-block; text-align: inherit;
+      background: var(--lacivert); color: var(--krem);
+      padding: 1.25rem 1.5rem; border-radius: 14px;
+      box-shadow: 0 22px 40px -22px rgba(47, 49, 80, .8);
+    }
+    .olay.vurgu .olay-yil { color: var(--altin); font-size: 1.75rem; }
+    .olay.vurgu::before { width: 32px; height: 32px; right: -16px; top: 1.35rem; }
+    .rozet {
+      display: inline-block; vertical-align: middle; margin-right: .5rem;
+      background: var(--gul); color: var(--krem);
+      font-family: var(--sans); font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      padding: .2rem .65rem; border-radius: 999px;
+    }
+
+    /* ========== 9. Kaynakça ========== */
+    .kaynakca { background: var(--parsomen); }
+    .kaynak-kutu {
+      background: var(--kart); border-radius: 16px; box-shadow: var(--golge);
+      padding: 2rem 2.25rem;
+    }
+    .kaynak-kutu ol { margin: 0; padding-left: 1.4rem; }
+    .kaynak-kutu li { padding-left: .3rem; margin-bottom: 1.2rem; }
+    .kaynak-kutu li:last-child { margin-bottom: 0; }
+    .kaynak-kutu li::marker { color: var(--sepya); font-weight: 700; }
+    .kaynak-kutu a { font-weight: 600; text-decoration-thickness: 1px; }
+    .kaynak-kutu a:hover { color: var(--gul); }
+    .kaynak-url {
+      display: block; margin-top: .15rem;
+      color: var(--soluk); font-size: .88rem; overflow-wrap: anywhere;
+    }
+
+    /* ========== 10. Alt bilgi ========== */
+    .alt { background: var(--lacivert); color: var(--krem); padding: 2.5rem 0; }
+    .alt .kap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; flex-wrap: wrap; }
+    .alt .marka small {
+      display: block; margin-top: .2rem;
+      font-family: var(--sans); font-size: .85rem; font-weight: 400; color: rgba(246, 237, 218, .85);
+    }
+    .alt-menu { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+    .alt-menu a { color: var(--krem); font-size: .95rem; }
+    .alt-menu a:hover { color: var(--altin); }
+    .alt-sag { text-align: right; font-size: .92rem; }
+    .alt-sag p { margin: 0 0 .3rem; }
+    .basa-don { color: var(--altin); font-weight: 600; }
+
+    /* ========== 10b. Koyu tema ==========
+       Yalnızca mevcut paletten türetilen tonlar:
+       zemin #1E2033 · ikinci zemin #25273D · kart #2F3150 (lacivert)
+       metin krem #F6EDDA · soluk metin #CFC4B0 · vurgu altın #C9A04E · veri vurgusu açık gül #E3A39B
+       (hepsi kendi zeminlerinde 4.5:1'in üzerinde) */
+    [data-tema="koyu"] {
+      --k-zemin: #1E2033;
+      --k-zemin2: #25273D;
+      --k-kart: #2F3150;
+      --k-soluk: #CFC4B0;
+      --k-gul: #E3A39B;
+      --k-cizgi: rgba(201, 160, 78, .55);
+      --golge: 0 0 0 1px rgba(246, 237, 218, .07), 0 20px 40px -24px rgba(0, 0, 0, .8);
+      color-scheme: dark;
+    }
+    [data-tema="koyu"] body { background: var(--k-zemin); color: var(--krem); }
+    [data-tema="koyu"] h1, [data-tema="koyu"] h2, [data-tema="koyu"] h3 { color: var(--krem); }
+    [data-tema="koyu"] :focus-visible { outline-color: var(--altin); }
+    [data-tema="koyu"] .ust { background: var(--k-zemin); }
+    [data-tema="koyu"] .etiket { color: var(--altin); }
+
+    /* Hakkında */
+    [data-tema="koyu"] .hakkinda-metin p { color: var(--krem); }
+    [data-tema="koyu"] .portre {
+      background: var(--k-zemin);
+      box-shadow: 0 0 0 6px var(--k-zemin), 0 0 0 7px rgba(201, 160, 78, .45), 0 26px 50px -26px rgba(0, 0, 0, .9);
+    }
+    [data-tema="koyu"] .bilgi-kutulari div { background: var(--k-kart); }
+    [data-tema="koyu"] .bilgi-kutulari dt { color: var(--k-gul); }
+
+    /* Görseller: gece okurken parlamasın diye çok hafif kısılır */
+    [data-tema="koyu"] .portre img,
+    [data-tema="koyu"] .eser-ust img { filter: brightness(.9); }
+
+    /* Eserler */
+    [data-tema="koyu"] .eserler, [data-tema="koyu"] .kaynakca { background: var(--k-zemin2); }
+    [data-tema="koyu"] .eser { background: var(--k-kart); }
+    [data-tema="koyu"] .eser-ust { background: var(--k-zemin); border-bottom: 1px solid rgba(201, 160, 78, .3); }
+    [data-tema="koyu"] .eser-ust.sepya { background: var(--sepya); }
+    [data-tema="koyu"] .eser-ust.sepya .eser-yil { color: var(--krem); }
+    [data-tema="koyu"] .eser-tarih { color: var(--k-gul); }
+    [data-tema="koyu"] .eser p { color: var(--k-soluk); }
+
+    /* Zaman çizelgesi */
+    [data-tema="koyu"] .olay::after { background: var(--k-cizgi); }
+    [data-tema="koyu"] .olay::before { border-color: var(--k-zemin); box-shadow: 0 0 0 2px var(--krem); }
+    [data-tema="koyu"] .olay:last-child::before { background: var(--krem); }
+    [data-tema="koyu"] .olay-yil { color: var(--altin); }
+    [data-tema="koyu"] .olay.vurgu .olay-kart {
+      background: var(--k-kart); border: 1px solid var(--altin);
+      box-shadow: 0 22px 40px -22px rgba(0, 0, 0, .9);
+    }
+
+    /* Kaynakça */
+    [data-tema="koyu"] .kaynak-kutu { background: var(--k-kart); }
+    [data-tema="koyu"] .kaynak-kutu a { color: var(--altin); }
+    [data-tema="koyu"] .kaynak-kutu li::marker { color: var(--altin); }
+    [data-tema="koyu"] .kaynak-kutu a:hover { color: var(--krem); }
+    [data-tema="koyu"] .kaynak-url { color: var(--k-soluk); }
+
+    /* Alt bilgi */
+    [data-tema="koyu"] .alt { background: #17182A; border-top: 1px solid rgba(201, 160, 78, .25); }
+
+    /* ========== 10c. Kaydırınca belirme ==========
+       En fazla 0,55 sn; "hareketi azalt" açıksa hiç uygulanmaz. */
+    @media (prefers-reduced-motion: no-preference) {
+      .animasyon :is(.kapak-metin, .portre, .hakkinda-metin, .bolum-bas, .eser, .olay, .kaynakca .kap-dar):not(.gorundu) { opacity: 0; }
+      .animasyon .gorundu { animation: belir .55s cubic-bezier(.2, .65, .3, 1) var(--gecikme, 0s) both; }
+      .animasyon .olay:not(.gorundu)::before { scale: 0; }
+      .animasyon .olay.gorundu::before { animation: noktaBelir .45s cubic-bezier(.3, 1.4, .5, 1) var(--gecikme, 0s) both; }
+      .animasyon .olay::after { transform-origin: top; }
+      .animasyon .olay:not(.gorundu)::after { scale: 1 0; }
+      .animasyon .olay.gorundu::after { animation: cizgiUza .5s ease-out calc(var(--gecikme, 0s) + .1s) both; }
+    }
+    @keyframes belir { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes noktaBelir { from { scale: 0; } to { scale: 1; } }
+    @keyframes cizgiUza { from { scale: 1 0; } to { scale: 1 1; } }
+
+    /* Tema değişirken renkler yumuşak geçsin */
+    body, .ust, .eserler, .kaynakca, .kaynak-kutu, .bilgi-kutulari div, .olay-kart, .alt {
+      transition: background-color .3s, color .3s, border-color .3s;
+    }
+
+    /* ========== 11. Tablet ========== */
+    @media (max-width: 960px) {
+      .eser, .eser.one-cikan { grid-column: span 3; }
+      .eser:last-child { grid-column: 2 / span 4; }
+    }
+
+    /* ========== 12. Telefon ========== */
+    @media (max-width: 860px) {
+      :root { --ust-h: 64px; }
+      .menu { display: none; }
+      .hamburger { display: inline-flex; }
+      .marka { font-size: 1.1rem; }
+      .marka img { width: 40px; height: 40px; }
+      .ust-sag { gap: .5rem; }
+      .ust-sag nav { display: none; }
+    }
+    @media (max-width: 460px) {
+      .ust .kap { gap: .5rem; }
+      .marka { gap: .5rem; font-size: 1rem; }
+      .marka img { width: 36px; height: 36px; }
+      .hamburger { width: 42px; height: 42px; }
+      .ust-sag { gap: .375rem; }
+      .marka { font-size: .95rem; }
+      .tema-dugme { width: 40px; height: 40px; }
+      .dil-dugme { height: 40px; padding: 0 .5rem; gap: .2rem; font-size: .74rem; letter-spacing: .02em; }
+    }
+    @media (max-width: 380px) {
+      .marka { font-size: .86rem; }
+    }
+    @media (min-width: 861px) {
+      .mobil-menu { display: none !important; }
+    }
+
+    @media (max-width: 760px) {
+      body { font-size: 1.03rem; }
+
+      /* Kapak: görsel tam arka plan, metin altta */
+      /* Telefonda da kapak boyu iki dilde aynı; görsel sabit yükseklikte bir kutuda durur, metin uzasa da büyümez */
+      .kapak { min-height: 810px; align-items: flex-end; }
+      .kapak-gorsel { width: 100%; height: 520px; object-position: 65% top; }
+      .kapak::before {
+        background: linear-gradient(180deg,
+          rgba(47, 49, 80, .15) 0, rgba(47, 49, 80, .55) 190px,
+          rgba(47, 49, 80, .93) 340px, var(--lacivert) 480px);
+      }
+      .kapak-icerik { padding: 13rem 0 2.75rem; }
+      .tanitim { font-size: 1rem; }
+      .slogan { margin: 1.1rem 0 1.6rem; }
+      .butonlar { flex-direction: column; gap: .8rem; }
+      .btn { width: 100%; }
+
+      /* Hakkında */
+      .hakkinda-grid { grid-template-columns: 1fr; gap: 2.75rem; }
+      .portre { width: min(78%, 290px); }
+      .bilgi-kutulari { grid-template-columns: 1fr; gap: .6rem; }
+      .bilgi-kutulari div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+      .bilgi-kutulari dd { margin: 0; text-align: right; }
+
+      /* Eserler */
+      .bolum-bas { text-align: left; margin-bottom: 2rem; }
+      .eser-grid { grid-template-columns: 1fr; gap: 1.1rem; }
+      .eser, .eser.one-cikan, .eser:last-child { grid-column: auto; }
+      .eser:not(.one-cikan) { flex-direction: row; }
+      .eser:not(.one-cikan) .eser-ust { width: 104px; height: auto; flex-shrink: 0; }
+      .eser:not(.one-cikan) .eser-yil { font-size: 1.65rem; padding: 0 .4rem; }
+      .eser:not(.one-cikan) .eser-govde { padding: 1.1rem 1.15rem 1.25rem; }
+      .eser:not(.one-cikan) h3 { font-size: 1.15rem; }
+      .eser:not(.one-cikan) p { font-size: .93rem; }
+      .eser.one-cikan h3 { font-size: 1.4rem; }
+      .eser-govde { padding: 1.25rem 1.25rem 1.5rem; }
+
+      /* Zaman çizelgesi: tek sütun, çizgi solda */
+      .olay::after, .olay:nth-child(even)::after { left: 13px; right: auto; }
+      .olay, .olay:nth-child(even) { width: 100%; margin-left: 0; padding: 0 0 2rem 3rem; text-align: left; }
+      .olay::before, .olay:nth-child(even)::before { left: 1px; right: auto; }
+      .olay.vurgu::before { left: -2px; right: auto; }
+      .olay.vurgu .olay-kart { display: block; padding: 1.1rem 1.2rem; }
+      .olay-yil { font-size: 1.35rem; }
+
+      /* Kaynakça */
+      .kaynak-kutu { padding: 1.5rem 1.25rem 1.5rem 1.1rem; }
+
+      /* Alt bilgi */
+      .alt .kap { flex-direction: column; align-items: flex-start; }
+      .alt-sag { text-align: left; width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+      .alt-sag p { margin: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="atla" href="#icerik" data-i18n="atla">İçeriğe geç</a>
+
+  <!-- ===== Üst menü ===== -->
+  <header class="ust koyu">
+    <div class="kap">
+      <a class="marka" href="#ana-sayfa">
+        <img src="logo.png" alt="FN monogramlı Florence Nightingale logosu" data-i18n-alt="alt.logo" width="44" height="44">
+        <span>Florence Nightingale</span>
+      </a>
+
+      <div class="ust-sag">
+      <nav aria-label="Ana menü" data-i18n-aria="aria.anaMenu">
+        <ul class="menu">
+          <li><a href="#ana-sayfa" data-i18n="nav.ana">Ana Sayfa</a></li>
+          <li><a href="#hakkinda" data-i18n="nav.hakkinda">Hakkında</a></li>
+          <li><a href="#eserler" data-i18n="nav.eserler">Eserler</a></li>
+          <li><a href="#zaman-cizelgesi" data-i18n="nav.cizelge">Zaman Çizelgesi</a></li>
+          <li><a href="#kaynakca" data-i18n="nav.kaynakca">Kaynakça</a></li>
+        </ul>
+      </nav>
+
+      <button class="dil-dugme" type="button" aria-label="Switch to English" title="Switch to English">
+        <span class="dil-tr" lang="tr">TR</span><span class="dil-ayrac" aria-hidden="true">|</span><span class="dil-en" lang="en">EN</span>
+      </button>
+
+      <button class="tema-dugme" type="button" aria-label="Koyu temaya geç" title="Koyu temaya geç">
+        <svg class="ikon-ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>
+        </svg>
+        <svg class="ikon-gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
+        </svg>
+      </button>
+
+      <button class="hamburger" type="button" aria-expanded="false" aria-controls="mobil-menu" aria-label="Menüyü aç">
+        <svg class="ikon-ac" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg class="ikon-kapat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Telefon menüsü -->
+  <nav class="mobil-menu koyu" id="mobil-menu" aria-label="Telefon menüsü" data-i18n-aria="aria.telMenu" hidden>
+    <ul>
+      <li><a href="#ana-sayfa" data-i18n="nav.ana">Ana Sayfa</a></li>
+      <li><a href="#hakkinda" data-i18n="nav.hakkinda">Hakkında</a></li>
+      <li><a href="#eserler" data-i18n="nav.eserler">Eserler</a></li>
+      <li><a href="#zaman-cizelgesi" data-i18n="nav.cizelge">Zaman Çizelgesi</a></li>
+      <li><a href="#kaynakca" data-i18n="nav.kaynakca">Kaynakça</a></li>
+    </ul>
+    <div class="mobil-menu-alt">
+      <p class="slogan" data-i18n="slogan">Lambayla şefkat, verilerle değişim.</p>
+      <p>1820 – 1910</p>
+    </div>
+  </nav>
+
+  <main id="icerik" tabindex="-1">
+
+    <!-- ===== 1. Ana sayfa ===== -->
+    <section class="kapak koyu" id="ana-sayfa" aria-labelledby="kapak-baslik">
+      <img class="kapak-gorsel" src="hero.png"
+           data-i18n-alt="alt.kapak" alt="Elinde yanan bir lambayla hastane koğuşunda yürüyen Florence Nightingale'i gösteren suluboya tarzı çizim">
+      <div class="kap kapak-icerik">
+        <div class="kapak-metin">
+          <p class="donem">1820 – 1910</p>
+          <h1 id="kapak-baslik"><span>Florence</span> <span>Nightingale</span></h1>
+          <p class="tanitim" data-i18n="kapak.tanitim">Florence Nightingale, modern hemşireliğin kurucusu olarak tanınır. Ama yalnızca bir hemşire değildi; sayıları ve grafikleri kullanarak karar vericileri ikna eden öncü bir istatistikçiydi. Kırım Savaşı sırasında İstanbul'da, Üsküdar'daki Selimiye Kışlası'nda yaralı askerlere baktı.</p>
+          <p class="slogan" data-i18n="slogan">Lambayla şefkat, verilerle değişim.</p>
+          <div class="butonlar">
+            <a class="btn btn-altin" href="#hakkinda" data-i18n="kapak.btn1">Hikâyesini oku</a>
+            <a class="btn btn-cizgi" href="#eserler" data-i18n="kapak.btn2">Eserleri</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. Hakkında ===== -->
+    <section class="bolum" id="hakkinda" aria-labelledby="hakkinda-baslik">
+      <div class="kap hakkinda-grid">
+        <figure class="portre" style="margin:0">
+          <img src="avatar.png" width="340" height="425"
+               data-i18n-alt="alt.portre" alt="Florence Nightingale'in beyaz dantel başlıklı, oval altın çerçeveli portresi">
+        </figure>
+
+        <div class="hakkinda-metin">
+          <p class="etiket">01</p>
+          <h2 id="hakkinda-baslik" data-i18n="nav.hakkinda">Hakkında</h2>
+          <p data-i18n="hakkinda.p1">Florence Nightingale, 12 Mayıs 1820'de İtalya'nın Floransa kentinde doğdu. Adını da bu şehirden aldı. Varlıklı bir İngiliz ailesinden geliyordu ve çocukluğu İngiltere'de geçti. Babası ona matematik, tarih ve yabancı dil öğretti. O dönemde kızlar için bu pek alışılmış bir eğitim değildi.</p>
+          <p data-i18n="hakkinda.p2">Viktorya döneminde varlıklı bir kadından evlenip ev hayatına çekilmesi beklenirdi. Hemşirelik ise saygın bir meslek sayılmazdı. Florence, ailesinin itirazına rağmen bu yolu seçti. 1851'de Almanya'daki Kaiserswerth'te üç ay hemşirelik eğitimi aldı. 1853'te Londra'da hasta kadınlar için bir bakımevinin yöneticisi oldu.</p>
+          <p data-i18n="hakkinda.p3">İngiltere 1854'te Kırım Savaşı'na girdi. Florence bir grup hemşireyle İstanbul'a, Üsküdar'daki askeri hastaneye gitti. Orada temizlik, beslenme ve kayıt düzenini değiştirdi. Geceleri elinde lambayla koğuşları dolaştığı için “Lambalı Kadın” diye anıldı. Savaştan sonra hayatını sağlık reformlarına ve istatistiğe adadı. 13 Ağustos 1910'da Londra'da öldü.</p>
+
+          <dl class="bilgi-kutulari">
+            <div><dt data-i18n="bilgi.dogum">Doğum</dt><dd data-i18n="bilgi.dogumD">1820, Floransa</dd></div>
+            <div><dt data-i18n="kirim">Kırım Savaşı</dt><dd>1854–1856, Üsküdar</dd></div>
+            <div><dt data-i18n="bilgi.olum">Ölüm</dt><dd data-i18n="bilgi.olumD">1910, Londra</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. Eserler ve Başarılar ===== -->
+    <section class="bolum eserler" id="eserler" aria-labelledby="eserler-baslik">
+      <div class="kap">
+        <div class="bolum-bas">
+          <p class="etiket">02</p>
+          <h2 id="eserler-baslik" data-i18n="eserler.baslik">Eserler ve Başarılar</h2>
+        </div>
+
+        <ul class="eser-grid">
+          <li class="eser one-cikan">
+            <div class="eser-ust">
+              <img src="eser.png" width="640" height="360"
+                   data-i18n-alt="alt.eser" alt="Masasında asker ölümlerini gösteren dairesel kutup alanı diyagramı (Nightingale Gülü) üzerinde çalışan Florence Nightingale'i gösteren çizim">
+            </div>
+            <div class="eser-govde">
+              <span class="eser-tarih">1858</span>
+              <h3 data-i18n="e1.b">Kutup alanı diyagramı, “Nightingale Gülü”</h3>
+              <p data-i18n="e1.m">Kırım'daki asker ölümlerini nedenlerine göre ayıran dairesel bir grafik çizdi. Grafik, askerlerin çoğunun savaş yarasından değil, önlenebilir hastalıklardan öldüğünü açıkça gösterdi. Bu grafik türünü icat etmemiş, ama geliştirip yaygınlaştırmıştır.</p>
+            </div>
+          </li>
+
+          <li class="eser one-cikan">
+            <div class="eser-ust" aria-hidden="true">
+              <span class="eser-yil">1854–<wbr>1856</span>
+            </div>
+            <div class="eser-govde">
+              <span class="eser-tarih">1854–1856</span>
+              <h3 data-i18n="e2.b">Üsküdar'daki hastane reformu</h3>
+              <p data-i18n="e2.m">Kasım 1854'te bir grup hemşireyle Üsküdar'a ulaştı. Kalabalık, kirli koğuşlarda temizlik, çamaşır ve yemek düzenini kurdu. Selimiye Kışlası'nda kaldığı bölüm bugün müze olarak korunuyor.</p>
+            </div>
+          </li>
+
+          <li class="eser">
+            <div class="eser-ust" aria-hidden="true"><span class="eser-yil">1858</span></div>
+            <div class="eser-govde">
+              <span class="eser-tarih">1858</span>
+              <h3 data-i18n="e3.b">Royal Statistical Society'nin ilk kadın üyesi</h3>
+              <p data-i18n="e3.m">1834'te kurulan bu kuruma kabul edilen ilk kadın oldu. Bu üyelik, sağlık verileriyle yaptığı çalışmaların bilim çevrelerince tanındığını gösterir.</p>
+            </div>
+          </li>
+
+          <li class="eser">
+            <div class="eser-ust sepya" aria-hidden="true"><span class="eser-yil">1859</span></div>
+            <div class="eser-govde">
+              <span class="eser-tarih">1859</span>
+              <h3>“Notes on Nursing”</h3>
+              <p data-i18n="e4.m">Hasta bakımı üzerine sade dille yazılmış bir kitaptır. Temiz hava, ışık, temizlik ve sessizlik gibi temel konuları anlatır.</p>
+            </div>
+          </li>
+
+          <li class="eser">
+            <div class="eser-ust" aria-hidden="true"><span class="eser-yil">1860</span></div>
+            <div class="eser-govde">
+              <span class="eser-tarih">1860</span>
+              <h3 data-i18n="e5.b">Nightingale Hemşirelik Okulu</h3>
+              <p data-i18n="e5.m">Londra'daki St Thomas' Hastanesi'nde okulun kurulmasına öncülük etti. Hemşireliği eğitimli ve saygın bir mesleğe dönüştürmede önemli bir adım oldu.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 4. Zaman çizelgesi ===== -->
+    <section class="bolum" id="zaman-cizelgesi" aria-labelledby="cizelge-baslik">
+      <div class="kap">
+        <div class="bolum-bas">
+          <p class="etiket">03</p>
+          <h2 id="cizelge-baslik" data-i18n="nav.cizelge">Zaman Çizelgesi</h2>
+        </div>
+
+        <ol class="cizelge">
+          <li class="olay"><time class="olay-yil" datetime="1820">1820</time><p data-i18n="z.1820">12 Mayıs'ta İtalya'nın Floransa kentinde doğdu.</p></li>
+          <li class="olay"><time class="olay-yil" datetime="1850">1850</time><p data-i18n="z.1850">Almanya'daki Kaiserswerth Diyakoneslik Enstitüsü'nü ilk kez ziyaret etti.</p></li>
+          <li class="olay"><time class="olay-yil" datetime="1851">1851</time><p data-i18n="z.1851">Kaiserswerth'te yaklaşık üç ay hemşirelik eğitimi aldı.</p></li>
+          <li class="olay"><time class="olay-yil" datetime="1853">1853</time><p data-i18n="z.1853">Londra'da hasta kadınlar için bir bakımevinin yöneticisi oldu.</p></li>
+          <li class="olay vurgu">
+            <div class="olay-kart">
+              <span class="olay-yil"><span class="rozet" data-i18n="kirim">Kırım Savaşı</span><time datetime="1854">1854</time></span>
+              <p data-i18n="z.1854">Kasım'da Üsküdar'daki Selimiye Kışlası hastanesine ulaştı.</p>
+            </div>
+          </li>
+          <li class="olay"><time class="olay-yil" datetime="1856">1856</time><p data-i18n="z.1856">Savaş bitince İngiltere'ye döndü.</p></li>
+          <li class="olay"><time class="olay-yil" datetime="1858">1858</time><p data-i18n="z.1858">Ordu sağlığı raporunu ve kutup alanı diyagramlarını yayımladı; Royal Statistical Society'nin ilk kadın üyesi oldu.</p></li>
+          <li class="olay"><time class="olay-yil" datetime="1859">1859</time><p data-i18n="z.1859">“Notes on Nursing” kitabını yayımladı.</p></li>
+          <li class="olay"><time class="olay-yil" datetime="1860">1860</time><p data-i18n="z.1860">St Thomas' Hastanesi'nde Nightingale Hemşirelik Okulu açıldı.</p></li>
+          <li class="olay"><time class="olay-yil" datetime="1874">1874</time><p data-i18n="z.1874">American Statistical Association'ın onur üyesi oldu.</p></li>
+          <li class="olay"><time class="olay-yil" datetime="1907">1907</time><p data-i18n="z.1907">Order of Merit (Liyakat Nişanı) alan ilk kadın oldu.</p></li>
+          <li class="olay"><time class="olay-yil" datetime="1910">1910</time><p data-i18n="z.1910">13 Ağustos'ta Londra'da öldü.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 5. Kaynakça ===== -->
+    <section class="bolum kaynakca" id="kaynakca" aria-labelledby="kaynakca-baslik">
+      <div class="kap-dar">
+        <p class="etiket">04</p>
+        <h2 id="kaynakca-baslik" data-i18n="nav.kaynakca">Kaynakça</h2>
+        <div class="kaynak-kutu">
+          <ol>
+            <li>
+              <a href="https://www.britannica.com/biography/Florence-Nightingale" target="_blank" rel="noopener noreferrer">Encyclopaedia Britannica, “Florence Nightingale”<span class="gizli" data-i18n="yeniSekme"> (yeni sekmede açılır)</span></a>
+              <span class="kaynak-url">https://www.britannica.com/biography/Florence-Nightingale</span>
+            </li>
+            <li>
+              <a href="https://www.nam.ac.uk/explore/florence-nightingale-lady-lamp" target="_blank" rel="noopener noreferrer">National Army Museum, “Florence Nightingale: The Lady with the Lamp”<span class="gizli" data-i18n="yeniSekme"> (yeni sekmede açılır)</span></a>
+              <span class="kaynak-url">https://www.nam.ac.uk/explore/florence-nightingale-lady-lamp</span>
+            </li>
+            <li>
+              <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Nightingale/" target="_blank" rel="noopener noreferrer">MacTutor History of Mathematics, University of St Andrews, “Florence Nightingale”<span class="gizli" data-i18n="yeniSekme"> (yeni sekmede açılır)</span></a>
+              <span class="kaynak-url">https://mathshistory.st-andrews.ac.uk/Biographies/Nightingale/</span>
+            </li>
+            <li>
+              <a href="https://www.york.ac.uk/depts/maths/histstat/passionate_stat.htm" target="_blank" rel="noopener noreferrer">University of York, “The Passionate Statistician”<span class="gizli" data-i18n="yeniSekme"> (yeni sekmede açılır)</span></a>
+              <span class="kaynak-url">https://www.york.ac.uk/depts/maths/histstat/passionate_stat.htm</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Alt bilgi ===== -->
+  <footer class="alt koyu">
+    <div class="kap">
+      <a class="marka" href="#ana-sayfa">
+        <img src="logo.png" alt="FN monogramlı Florence Nightingale logosu" data-i18n-alt="alt.logo" width="44" height="44">
+        <span>Florence Nightingale<small>1820 – 1910</small></span>
+      </a>
+
+      <nav aria-label="Alt menü" data-i18n-aria="aria.altMenu">
+        <ul class="alt-menu">
+          <li><a href="#hakkinda" data-i18n="nav.hakkinda">Hakkında</a></li>
+          <li><a href="#eserler" data-i18n="nav.eserler">Eserler</a></li>
+          <li><a href="#zaman-cizelgesi" data-i18n="nav.cizelge">Zaman Çizelgesi</a></li>
+          <li><a href="#kaynakca" data-i18n="nav.kaynakca">Kaynakça</a></li>
+        </ul>
+      </nav>
+
+      <div class="alt-sag">
+        <p data-i18n="alt.hazirlayan">Hazırlayan: Ahmet Koç · DAGD0035 Final · 2026</p>
+        <a class="basa-don" href="#ana-sayfa" data-i18n="alt.basa">Başa dön ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var kok = document.documentElement;
+
+      /* ================= Dil (TR | EN) =================
+         Türkçe metinler HTML'de durur; açılışta buradan okunup saklanır.
+         İngilizce karşılıklar aşağıdaki sözlüktedir. */
+      var EN = {
+        'meta.baslik': 'Florence Nightingale (1820 – 1910)',
+        'meta.aciklama': 'A one-page site introducing Florence Nightingale: her life, works and achievements, timeline and references.',
+        'atla': 'Skip to content',
+        'aria.anaMenu': 'Main menu',
+        'aria.telMenu': 'Mobile menu',
+        'aria.altMenu': 'Footer menu',
+        'nav.ana': 'Home',
+        'nav.hakkinda': 'About',
+        'nav.eserler': 'Works',
+        'nav.cizelge': 'Timeline',
+        'nav.kaynakca': 'References',
+        'slogan': 'Compassion by lamplight, change through data.',
+        'alt.logo': 'Florence Nightingale logo with the FN monogram',
+        'alt.kapak': 'Watercolour-style illustration of Florence Nightingale walking through a hospital ward holding a lit lamp',
+        'alt.portre': 'Portrait of Florence Nightingale in a white lace cap, in an oval gold frame',
+        'alt.eser': 'Illustration of Florence Nightingale at her desk, working on a circular polar area diagram (Nightingale Rose) showing soldiers\u2019 deaths',
+        'kapak.tanitim': 'Florence Nightingale is known as the founder of modern nursing. But she was not only a nurse; she was a pioneering statistician who used numbers and charts to persuade decision-makers. During the Crimean War, she cared for wounded soldiers in Istanbul, at the Selimiye Barracks in Üsküdar.',
+        'kapak.btn1': 'Read her story',
+        'kapak.btn2': 'Her works',
+        'hakkinda.p1': 'Florence Nightingale was born on 12 May 1820 in Florence, Italy. She was named after this city. She came from a wealthy English family and spent her childhood in England. Her father taught her mathematics, history and foreign languages. At the time, this was not a usual education for girls.',
+        'hakkinda.p2': 'In the Victorian era, a wealthy woman was expected to marry and withdraw into domestic life. Nursing, on the other hand, was not considered a respectable profession. Florence chose this path despite her family\u2019s objections. In 1851, she received three months of nursing training at Kaiserswerth in Germany. In 1853, she became the superintendent of a care home for sick women in London.',
+        'hakkinda.p3': 'Britain entered the Crimean War in 1854. Florence travelled with a group of nurses to Istanbul, to the military hospital in Üsküdar. There she changed the systems of cleaning, nutrition and record-keeping. Because she walked the wards at night with a lamp in her hand, she became known as \u201cThe Lady with the Lamp\u201d. After the war, she devoted her life to health reform and statistics. She died in London on 13 August 1910.',
+        'bilgi.dogum': 'Born',
+        'bilgi.dogumD': '1820, Florence',
+        'kirim': 'Crimean War',
+        'bilgi.olum': 'Died',
+        'bilgi.olumD': '1910, London',
+        'eserler.baslik': 'Works and Achievements',
+        'e1.b': 'Polar area diagram, \u201cNightingale Rose\u201d',
+        'e1.m': 'She drew a circular chart that separated soldiers\u2019 deaths in Crimea by cause. The chart clearly showed that most soldiers died not from battle wounds but from preventable diseases. She did not invent this type of chart, but she developed it and made it widely known.',
+        'e2.b': 'Hospital reform in Üsküdar',
+        'e2.m': 'She arrived in Üsküdar with a group of nurses in November 1854. In the crowded, dirty wards, she set up proper routines for cleaning, laundry and meals. The part of the Selimiye Barracks where she stayed is preserved as a museum today.',
+        'e3.b': 'First female member of the Royal Statistical Society',
+        'e3.m': 'She was the first woman admitted to this institution, founded in 1834. This membership shows that her work with health data was recognised by the scientific community.',
+        'e4.m': 'A book on patient care written in plain language. It covers basic topics such as fresh air, light, cleanliness and quiet.',
+        'e5.b': 'Nightingale School of Nursing',
+        'e5.m': 'She led the way in founding the school at St Thomas\u2019 Hospital in London. It was an important step in turning nursing into a trained and respected profession.',
+        'z.1820': 'Born on 12 May in Florence, Italy.',
+        'z.1850': 'Visited the Kaiserswerth Deaconess Institute in Germany for the first time.',
+        'z.1851': 'Received about three months of nursing training at Kaiserswerth.',
+        'z.1853': 'Became the superintendent of a care home for sick women in London.',
+        'z.1854': 'Arrived at the Selimiye Barracks hospital in Üsküdar in November.',
+        'z.1856': 'Returned to England when the war ended.',
+        'z.1858': 'Published the army health report and the polar area diagrams; became the first female member of the Royal Statistical Society.',
+        'z.1859': 'Published the book \u201cNotes on Nursing\u201d.',
+        'z.1860': 'The Nightingale School of Nursing opened at St Thomas\u2019 Hospital.',
+        'z.1874': 'Became an honorary member of the American Statistical Association.',
+        'z.1907': 'Became the first woman to receive the Order of Merit.',
+        'z.1910': 'Died in London on 13 August.',
+        'yeniSekme': ' (opens in a new tab)',
+        'alt.hazirlayan': 'Prepared by: Ahmet Koç · DAGD0035 Final · 2026',
+        'alt.basa': 'Back to top ↑'
+      };
+      /* Betiğin kendisinin değiştirdiği düğme etiketleri */
+      var ARAYUZ = {
+        tr: { menuAc: 'Menüyü aç', menuKapat: 'Menüyü kapat', koyuya: 'Koyu temaya geç', aciga: 'Açık temaya geç', digerDil: 'Switch to English' },
+        en: { menuAc: 'Open menu', menuKapat: 'Close menu', koyuya: 'Switch to dark theme', aciga: 'Switch to light theme', digerDil: 'Türkçeye geç' }
+      };
+
+      var metaAciklama = document.querySelector('meta[name="description"]');
+      var TR = {};
+      document.querySelectorAll('[data-i18n]').forEach(function (el) { TR[el.dataset.i18n] = el.textContent; });
+      document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { TR[el.dataset.i18nAlt] = el.getAttribute('alt'); });
+      document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { TR[el.dataset.i18nAria] = el.getAttribute('aria-label'); });
+      TR['meta.aciklama'] = metaAciklama.getAttribute('content');
+
+      function dil() { return kok.getAttribute('lang') === 'en' ? 'en' : 'tr'; }
+      function ui(anahtar) { return ARAYUZ[dil()][anahtar]; }
+      function metin(anahtar, d) { return (d === 'en' && EN[anahtar] != null) ? EN[anahtar] : TR[anahtar]; }
+
+      var dilDugme = document.querySelector('.dil-dugme');
+      function dilUygula(d) {
+        kok.setAttribute('lang', d);
+        document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = metin(el.dataset.i18n, d); });
+        document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { el.setAttribute('alt', metin(el.dataset.i18nAlt, d)); });
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', metin(el.dataset.i18nAria, d)); });
+        metaAciklama.setAttribute('content', metin('meta.aciklama', d));
+        dilDugme.setAttribute('aria-label', ui('digerDil'));
+        dilDugme.setAttribute('title', ui('digerDil'));
+        if (typeof etiketleriYenile === 'function') etiketleriYenile();
+      }
+      dilDugme.addEventListener('click', function () {
+        var yeni = dil() === 'en' ? 'tr' : 'en';
+        dilUygula(yeni);
+        try { localStorage.setItem('fn-dil', yeni); } catch (e) {}
+      });
+
+      var dugme = document.querySelector('.hamburger');
+      var mobilMenu = document.getElementById('mobil-menu');
+      var mobilLinkler = mobilMenu.querySelectorAll('a');
+
+      /* --- Hamburger menü --- */
+      function menuyuAc() {
+        mobilMenu.hidden = false;
+        dugme.setAttribute('aria-expanded', 'true');
+        dugme.setAttribute('aria-label', ui('menuKapat'));
+        document.body.classList.add('menu-acik');
+        mobilLinkler[0].focus();
+      }
+      function menuyuKapat(odakDugmede) {
+        mobilMenu.hidden = true;
+        dugme.setAttribute('aria-expanded', 'false');
+        dugme.setAttribute('aria-label', ui('menuAc'));
+        document.body.classList.remove('menu-acik');
+        if (odakDugmede) dugme.focus();
+      }
+      dugme.addEventListener('click', function () {
+        if (mobilMenu.hidden) menuyuAc(); else menuyuKapat(true);
+      });
+      mobilLinkler.forEach(function (link) {
+        link.addEventListener('click', function () { menuyuKapat(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (mobilMenu.hidden) return;
+        if (e.key === 'Escape') { menuyuKapat(true); return; }
+        if (e.key === 'Tab') {               /* odak menünün içinde kalsın */
+          var ogeler = [dilDugme, temaDugme, dugme].concat(Array.prototype.slice.call(mobilLinkler));
+          var ilk = ogeler[0], son = ogeler[ogeler.length - 1];
+          if (e.shiftKey && document.activeElement === ilk) { e.preventDefault(); son.focus(); }
+          else if (!e.shiftKey && document.activeElement === son) { e.preventDefault(); ilk.focus(); }
+        }
+      });
+      window.matchMedia('(min-width: 861px)').addEventListener('change', function (m) {
+        if (m.matches && !mobilMenu.hidden) menuyuKapat(false);
+      });
+
+      /* --- Açık / koyu tema --- */
+      var temaDugme = document.querySelector('.tema-dugme');
+      var temaRengi = document.querySelector('meta[name="theme-color"]');
+      var sistemKoyu = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function temaUygula(tema) {
+        kok.setAttribute('data-tema', tema);
+        var etiket = tema === 'koyu' ? ui('aciga') : ui('koyuya');
+        temaDugme.setAttribute('aria-label', etiket);
+        temaDugme.setAttribute('title', etiket);
+        temaRengi.setAttribute('content', tema === 'koyu' ? '#1E2033' : '#2F3150');
+      }
+      function kayitliTema() {
+        try { return localStorage.getItem('fn-tema'); } catch (e) { return null; }
+      }
+      temaUygula(kok.getAttribute('data-tema') || 'acik');
+
+      /* Dil değişince betiğin yazdığı düğme etiketleri de güncellensin */
+      function etiketleriYenile() {
+        temaUygula(kok.getAttribute('data-tema') || 'acik');
+        dugme.setAttribute('aria-label', mobilMenu.hidden ? ui('menuAc') : ui('menuKapat'));
+      }
+      dilUygula(dil());
+
+      temaDugme.addEventListener('click', function () {
+        var yeni = kok.getAttribute('data-tema') === 'koyu' ? 'acik' : 'koyu';
+        temaUygula(yeni);
+        try { localStorage.setItem('fn-tema', yeni); } catch (e) {}
+      });
+      /* Kullanıcı henüz seçim yapmadıysa cihaz teması değişince siteye de yansısın */
+      sistemKoyu.addEventListener('change', function (m) {
+        if (!kayitliTema()) temaUygula(m.matches ? 'koyu' : 'acik');
+      });
+
+      /* --- Kaydırınca belirme --- */
+      if (kok.classList.contains('animasyon')) {
+        var belirGozlemci = new IntersectionObserver(function (kayitlar) {
+          var sira = 0;                      /* aynı anda görünenler sırayla gelsin */
+          kayitlar.forEach(function (k) {
+            if (!k.isIntersecting) return;
+            var el = k.target;
+            var adim = el.classList.contains('olay') ? 0.12 : 0.08;
+            el.style.setProperty('--gecikme', (Math.min(sira, 4) * adim).toFixed(2) + 's');
+            el.classList.add('gorundu');
+            belirGozlemci.unobserve(el);
+            sira++;
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+        document.querySelectorAll('.kapak-metin, .portre, .hakkinda-metin, .bolum-bas, .eser, .olay, .kaynakca .kap-dar')
+          .forEach(function (el) { belirGozlemci.observe(el); });
+      }
+
+      /* --- Aktif bölümü menüde işaretle --- */
+      var tumLinkler = document.querySelectorAll('.menu a, .mobil-menu a');
+      function aktifYap(id) {
+        tumLinkler.forEach(function (a) {
+          var esit = a.getAttribute('href') === '#' + id;
+          a.classList.toggle('aktif', esit);
+          if (esit) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      }
+      aktifYap('ana-sayfa');
+      if ('IntersectionObserver' in window) {
+        var gozlemci = new IntersectionObserver(function (kayitlar) {
+          kayitlar.forEach(function (k) { if (k.isIntersecting) aktifYap(k.target.id); });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('main section[id]').forEach(function (s) { gozlemci.observe(s); });
+      }
+    })();
+  </script>
+</body>
+</html>
