@@ -321,12 +321,22 @@
     @media (hover: hover) { .eser:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(110, 74, 46, .1), 0 26px 44px -26px rgba(47, 49, 80, .65); } }
     .eser.one-cikan { grid-column: span 3; }
     .eser-ust {
+      position: relative; overflow: hidden;   /* içindeki görsel kutunun dışına taşıp metnin üstüne binemez */
       display: grid; place-items: center;
       height: 150px; background: var(--lacivert);
     }
-    .eser.one-cikan .eser-ust { height: auto; aspect-ratio: 16 / 9; }
+    /* Öne çıkan kartların üst alanı 16:9. Yükseklik aspect-ratio yerine yüzde dolgu ile verilir:
+       iPhone Safari dahil her tarayıcıda aynı sonucu verir. */
+    .eser.one-cikan .eser-ust { height: auto; }
+    .eser.one-cikan .eser-ust::before { content: ""; grid-area: 1 / 1; justify-self: stretch; padding-top: 56.25%; }
+    .eser.one-cikan .eser-yil { grid-area: 1 / 1; }
     .eser-ust.sepya { background: var(--sepya); }
-    .eser-ust img { width: 100%; height: 100%; object-fit: cover; }
+    /* Görsel kutuya mutlak konumla oturur: boşluk bırakmadan doldurur, oranı korunur (taşan kısım kırpılır) */
+    .eser-ust img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; max-width: none;
+      object-fit: cover; object-position: center;
+    }
     .eser-yil {
       font-family: var(--serif); color: var(--altin); font-weight: 600;
       font-size: clamp(2.4rem, 4vw, 3.2rem); line-height: 1; text-align: center; padding: 0 1rem;
@@ -577,6 +587,8 @@
       .eser, .eser.one-cikan, .eser:last-child { grid-column: auto; }
       .eser:not(.one-cikan) { flex-direction: row; }
       .eser:not(.one-cikan) .eser-ust { width: 104px; height: auto; flex-shrink: 0; }
+      /* Yan yana kartlarda koyu temadaki ayırıcı çizgi blokla metin arasında dursun */
+      [data-tema="koyu"] .eser:not(.one-cikan) .eser-ust { border-bottom: 0; border-right: 1px solid rgba(201, 160, 78, .3); }
       .eser:not(.one-cikan) .eser-yil { font-size: 1.65rem; padding: 0 .4rem; }
       .eser:not(.one-cikan) .eser-govde { padding: 1.1rem 1.15rem 1.25rem; }
       .eser:not(.one-cikan) h3 { font-size: 1.15rem; }
