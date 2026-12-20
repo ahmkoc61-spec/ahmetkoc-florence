@@ -271,6 +271,7 @@
       gap: clamp(2.5rem, 6vw, 5rem); align-items: center;
     }
     .portre {
+      position: relative;
       justify-self: center;
       width: min(100%, 340px); aspect-ratio: 4 / 5;
       padding: 9px; border-radius: 50%;
@@ -278,7 +279,18 @@
       background: var(--krem);
       box-shadow: 0 0 0 6px var(--krem), 0 0 0 7px rgba(201, 160, 78, .45), 0 26px 50px -26px rgba(47, 49, 80, .6);
     }
-    .portre img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    /* Görsel, çerçevenin iç boşluğuna (9 px) mutlak konumla oturur: oranı ne olursa olsun ovali tam doldurur ve ortada kalır.
+       Yüz genelde görselin üst kısmında olduğu için dikeyde %30'a hizalanır. */
+    .portre img {
+      position: absolute; inset: 9px;
+      width: calc(100% - 18px); height: calc(100% - 18px); max-width: none;
+      object-fit: cover; object-position: 50% 30%;
+      border-radius: 50%;
+    }
+    /* aspect-ratio desteklemeyen eski Safari sürümleri için yedek */
+    @supports not (aspect-ratio: 4 / 5) {
+      .portre::before { content: ""; display: block; padding-top: 125%; }
+    }
     .hakkinda-metin p { color: var(--metin); }
 
     .bilgi-kutulari {
@@ -530,16 +542,23 @@
     @media (max-width: 760px) {
       body { font-size: 1.03rem; }
 
-      /* Kapak: görsel tam arka plan, metin altta */
-      /* Telefonda da kapak boyu iki dilde aynı; görsel sabit yükseklikte bir kutuda durur, metin uzasa da büyümez */
-      .kapak { min-height: 810px; align-items: flex-end; }
-      .kapak-gorsel { width: 100%; height: 520px; object-position: 65% top; }
-      .kapak::before {
-        background: linear-gradient(180deg,
-          rgba(47, 49, 80, .15) 0, rgba(47, 49, 80, .55) 190px,
-          rgba(47, 49, 80, .93) 340px, var(--lacivert) 480px);
+      /* Kapak (telefon): görsel metnin üstünde ayrı bir blok; tam genişlikte ve kendi oranıyla
+         gösterilir, böylece yanlardan hiç kırpılmaz (figür ve lamba birlikte görünür).
+         Çok uzun bir görsel olursa yalnızca alttan kısılır. Alt kenarı lacivert zemine yumuşakça karışır. */
+      .kapak { display: block; min-height: 0; }
+      .kapak::before { display: none; }
+      .kapak-gorsel {
+        position: relative; display: block;
+        width: 100%; height: auto; max-height: 560px;
+        object-fit: cover; object-position: 50% 20%;
+        -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+                mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
       }
-      .kapak-icerik { padding: 13rem 0 2.75rem; }
+      /* Metin bloğu iki dilde de aynı yükseklikte (İngilizce metin de sığar) */
+      .kapak-icerik {
+        display: flex; flex-direction: column; justify-content: center;
+        min-height: 640px; padding: 1.5rem 0 2.75rem;
+      }
       .tanitim { font-size: 1rem; }
       .slogan { margin: 1.1rem 0 1.6rem; }
       .butonlar { flex-direction: column; gap: .8rem; }
